@@ -1,0 +1,27 @@
+import "dotenv/config";
+import User from "./models/user";
+import { connection, connect } from "./server/database";
+const userId = process.argv[2];
+const updatedRole = process.argv[3] ?? "1";
+
+const updateUser = async () => {
+  await connect();
+  const userRepository = connection!.getRepository(User);
+  userRepository.findOne({ where: { id: userId } }).then((user: any) => {
+    if (!user) {
+      console.error( "No user exists with the given id" )
+      return;
+    }
+    const newValues = { user_role: updatedRole };
+    userRepository
+      .update({ id: user.id }, newValues as any)
+      .then(() => console.log(`User updated successfully with role ${newValues.user_role}`)
+      )
+      .catch((err) => console.error(`error in updating user: ${err.message}`)
+      );
+  })
+  .catch((err) =>  console.log(`error: ${err.message}`)
+  )
+};
+
+updateUser();
