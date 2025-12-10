@@ -4,13 +4,13 @@ import { VerifyCallback } from 'passport-google-oauth20';
 import { connection } from '../server/database';
 import User from '../models/user';
 
-// const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
-// const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
 
 export const configureGooglePassport = () => {
   passport.use(new GoogleStrategy({
-    clientID: "[REDACTED_CLIENT_ID]",
-    clientSecret: "[REDACTED_CLIENT_SECRET]",
+    clientID: GOOGLE_CLIENT_ID,
+    clientSecret: GOOGLE_CLIENT_SECRET,
     callbackURL: "http://localhost:5000/api/sessions/oauth/google/callback"
   }, async (_accessToken: string, _refreshToken: string, profile: GoogleProfile, done: VerifyCallback) => {
     try {
